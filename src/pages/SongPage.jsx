@@ -3,6 +3,7 @@ import { useSongs } from "../state/songs";
 import { useNotes } from "../state/notes"
 import LyricGrid from "../components/LyricGrid";
 import LyricNote from "../components/LyricNote";
+import BackButton from "../components/BackButton";
 
 export default function SongPage() {
     const { id } = useParams();
@@ -39,6 +40,7 @@ export default function SongPage() {
     return (
         <div className="min-h-screen bg-white py-6 px-12 flex flex-col">
             <header className="mb-6 text-center px-6 py-1">
+                <BackButton className="absolute left-12 top-12" />
                 <h1 className="font-londrina text-white [-webkit-text-stroke:1px_black] [text-stroke:1px_black] [text-shadow:0_2px_4px_rgba(0,0,0,0.6)] text-5xl font-bold">
                     LyricBoard
                 </h1>

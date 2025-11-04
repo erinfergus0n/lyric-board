@@ -7,7 +7,7 @@ import SongGrid from './components/SongGrid';
 import TextInput from './components/TextInput';
 import PlusButton from './components/PlusButton';
 import NoteComposer from './components/NoteComposer';
-import { useSongs } from "./state/songs";
+import { useSongs, TILE_SLOTS } from "./state/songs";
 import { useNotes } from "./state/notes";
 import DeleteButton from './components/DeleteButton';
 
@@ -16,9 +16,12 @@ export default function App() {
   const { songs } = useSongs();
   const { notes } = useNotes();
 
-  const allSongsArray = useMemo(() => Object.values(songs), [songs]);
-  const songsIds = allSongsArray.map(s => s.id);
-  const [targetId, setTargetId] = useState(songsIds[0] || "a")
+  const allSongsArray = useMemo(
+    () => TILE_SLOTS.map(id => songs[id]).filter(Boolean), 
+    [songs]
+  );
+  const songsIds = TILE_SLOTS;
+  const [targetId, setTargetId] = useState(TILE_SLOTS[0])
 
   const songNotes = useMemo(
     () => Object.values(notes).filter(n => n.songId === targetId),
@@ -37,37 +40,15 @@ export default function App() {
         <h1 className="font-londrina text-white [-webkit-text-stroke:1px_black] [text-stroke:1px_black] [text-shadow:0_2px_4px_rgba(0,0,0,0.6)] text-5xl font-bold">LyricBoard</h1>
       </header>
 
-      <div className="flex items-center gap-2 mb-3">
-        <span className="text-sm text-stone-600">Add note to:</span>
-        <select
-          value={targetId}
-          onChange={(e) => setTargetId(e.target.value)}
-          className="rounded border border-stone-300 px-2 py-1 text-sm bg-white"
-        >
-          {allSongsArray.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.title?.trim() || "Untitled"} ({s.id})
-            </option>
-          ))}
-        </select>
-      </div>
+      <NoteComposer />
 
-      <NoteComposer songId={targetId} />
-
-      <div className="mt-4 py-6">
+      <section className="mt-4 py-6">
         <LyricGrid>
-          {songNotes.map((n) => (
+          {inboxNotes.map((n) => (
             <LyricNote key={n.id} note={n} songs={allSongsArray} />
           ))}
         </LyricGrid>
-      </div>
+      </section>
     </div>
   );
 }
-
-
-
-
-
-
-
