@@ -6,7 +6,7 @@ export default function SongGrid({ items }) {
 
   const { songs } = useSongs();
   const source = items ?? songs 
-  const list = Object.values(source || {});
+  const list = Object.values(source || {}).filter(s => items ? true : s?.id !== "home");
 
   return (
     <div className="grid gap-6 md:grid-cols-3 px-14 py-6">

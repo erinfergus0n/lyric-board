@@ -32,10 +32,11 @@ export default function LyricNote({ note, songs }) {
         >
           <SongMenu 
             items={songs}
+            showHome
             onSelect={(s) => {
-              const toId = s?.id ?? null;
-              if (toId === (note.songId ?? null)) return;
-              moveNote(note.id, toId);
+              const dest = s?.id === "home" ? null : s?.id ?? null;
+              if (dest === (note.songId ?? null)) return;
+              moveNote(note.id, dest);
             }}
           />
         </Popover>

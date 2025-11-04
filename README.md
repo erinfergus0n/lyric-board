@@ -31,4 +31,6 @@ DB_PASSWORD=
 DB_DATABASE=
 ```
 
-4) `npm run dev`
+4) `npm run dev
+
+5) `node server.js`

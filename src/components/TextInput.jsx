@@ -6,8 +6,8 @@ export default function TextInput({
     onChange,
     onPlusClick,
     placeholder = "",
-    className= "", // wrapper
-    inputClassName="", // text input style
+    className= "",
+    inputClassName="",
     ...props
 }) {
     const ref = useRef(null);
